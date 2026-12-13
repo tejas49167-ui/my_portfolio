@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
-  --page: #f5f5f2;
+  --page: #efeff2;
   --surface: #ffffff;
-  --surface-soft: #eeefeb;
+  --surface-soft: #e7e7eb;
   --ink: #171816;
   --ink-soft: #555751;
   --muted: #858780;
-  --line: #dcded8;
+  --line: #d7d7dc;
   --accent: #315bce;
   --dark-button: #171816;
   --dark-button-text: #ffffff;
-  --header-bg: rgba(245, 245, 242, .82);
+  --header-bg: rgba(239, 239, 242, .82);
   --shadow: 0 22px 70px rgba(20, 24, 18, .08);
 }
 
@@ -62,8 +62,7 @@ button { font: inherit; }
 .button:hover { transform: translateY(-2px); }
 .button-dark { background: var(--dark-button); color: var(--dark-button-text); }
 .text-link { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; transition: color .2s ease; }
-.hero-side { justify-self: end; width: min(100%, 330px); min-height: 385px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); overflow: hidden; background: #262a29; }
-.hero-side::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(12, 16, 18, .28), transparent 36%, rgba(12, 16, 18, .56)); }
+.hero-side { justify-self: end; width: min(100%, 330px); min-height: 385px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); overflow: hidden; background: var(--page); }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
 .hero-index { position: absolute; z-index: 2; top: 19px; left: 20px; color: #fff; font-size: 9px; letter-spacing: .15em; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
 .hero-monogram { z-index: 1; font-family: "Manrope", sans-serif; font-size: 180px; font-weight: 800; line-height: 1; letter-spacing: -.12em; }
@@ -204,7 +203,6 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
   .hero-description { max-width: 470px; margin-top: 22px; font-size: 14px; }
   .hero-actions { gap: 20px; margin-top: 27px; }
   .hero-side { display: flex; width: min(62%, 220px); min-height: 250px; margin: 34px 0 0 auto; }
-  .hero-side::before { inset: 0; width: auto; height: auto; border: 0; border-radius: 0; }
   .scroll-cue { bottom: 35px; }
   .section { padding-top: 78px; padding-bottom: 78px; }
   .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
