@@ -1,6 +1,5 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-const year = document.querySelector("#current-year");
 
 menuToggle?.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -16,10 +15,6 @@ primaryNav?.querySelectorAll("a").forEach((link) => {
     primaryNav.classList.remove("is-open");
   });
 });
-
-if (year) {
-  year.textContent = String(new Date().getFullYear());
-}
 
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
