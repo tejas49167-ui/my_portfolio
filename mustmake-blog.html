@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#efeff2" />
+        <title>MUSTMAKE: Features, Security, and Engineering | Blog</title>
+        <meta
+            name="description"
+            content="Explore how MUSTMAKE works: its workout tracking features, security controls, technology choices, and engineering trade-offs."
+        />
+        <link rel="canonical" href="https://mustmake.site/mustmake-blog" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="MUSTMAKE" />
+        <meta
+            property="og:title"
+            content="MUSTMAKE: Features, Security, and Engineering"
+        />
+        <meta
+            property="og:description"
+            content="An overview of MUSTMAKE's workout features, security controls, and engineering decisions."
+        />
+        <meta property="og:url" content="https://mustmake.site/mustmake-blog" />
+        <meta
+            property="og:image"
+            content="https://mustmake.site/assets/images/favicon.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="MUSTMAKE: Features, Security, and Engineering"
+        />
+        <meta
+            name="twitter:description"
+            content="An overview of MUSTMAKE's workout features, security controls, and engineering decisions."
+        />
+        <meta
+            name="twitter:image"
+            content="https://mustmake.site/assets/images/favicon.png"
+        />
+        <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/style-after.css" />
+        <link rel="stylesheet" href="/assets/css/toast.css" />
+        <link rel="stylesheet" href="/assets/css/legal.css" />
+        <link rel="stylesheet" href="/style.css" />
+        <script src="/js/shared/session.js"></script>
+        <script src="/js/core/change-backend-url.js" defer></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://mustmake.site/mustmake-blog"
+                },
+                "headline": "MUSTMAKE: Features, Security, and Engineering",
+                "description": "An overview of MUSTMAKE's workout features, security controls, and engineering decisions.",
+                "image": "https://mustmake.site/assets/images/favicon.png",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "MUSTMAKE",
+                    "url": "https://mustmake.site/"
+                }
+            }
+        </script>
+    </head>
+    <body class="mustmake-blog-page">
+        <div id="navbar"></div>
+
+        <main class="about-page container">
+            <header class="about-hero hero">
+                <h1>KNOW ABOUT THE DECISIONS I MADE</h1>
+            
+                <nav class="legal-nav" aria-label="Article contents">
+                    <a href="#features">Features</a>
+                    <a href="#security">Security</a>
+                    <a href="#engineering">Decisions</a>
+                </nav>
+            </header>
+
+            <article class="legal-document" id="article-content">
+                <section id="features" aria-labelledby="features-heading">
+                    <h2 id="features-heading">Features and technology</h2>
+                    <ul>
+                        <li>
+                            <strong>Stack and hosting:</strong> Node.js 20.19 or
+                            later, Express 5, MongoDB with Mongoose, browser
+                            native HTML, CSS and JavaScript, and Vercel
+                            deployments. Backend libraries include bcryptjs,
+                            jsonwebtoken, Passport Google OAuth, Cloudinary,
+                            Nodemailer, Luxon, Helmet and CORS. The frontend has
+                            no runtime package dependencies; its build script
+                            generates exercise pages.
+                        </li>
+                        <li>
+                            <strong>Screens and routes:</strong> The app
+                            includes Today, Exercises, workout logging, History,
+                            Login, Signup, profile and settings pages,
+                            Competition, About and Privacy pages, plus generated
+                            exercise pages, Google sign-in callback, profile
+                            setup and account deletion. Clean routes include
+                            <code>/today</code>, <code>/exercises</code>,
+                            <code>/doit</code>, <code>/history</code>,
+                            <code>/login</code>, <code>/signup</code>,
+                            <code>/google-callback</code>,
+                            <code>/first-details</code>,
+                            <code>/edit-profile</code>, <code>/profile</code>,
+                            <code>/user-profile</code>,
+                            <code>/competition</code>, <code>/settings</code>,
+                            <code>/settings/delete-account</code>,
+                            <code>/about</code> and <code>/privacy</code>.
+                            Exercise pages use <code>/exercises/:slug</code>;
+                            legacy page URLs redirect to clean routes.
+                        </li>
+                        <li>
+                            <strong>Exercise catalog and tracking:</strong>
+                            MUSTMAKE supports push-ups, pull-ups, squats,
+                            planks, jumping jacks, skipping rope, running,
+                            walking, cycling, swimming, biceps curls, shoulder
+                            press, lateral raises and triceps extensions. Ten
+                            exercises offer AI and manual modes; running,
+                            walking, cycling and swimming are manual-only. Forms
+                            cover repetitions, sets, weights, duration and
+                            distance. AI sessions count repetitions or jumps,
+                            time correct plank holds, render pose landmarks, and
+                            let users review, correct, save or discard results.
+                            Local audio cues are available.
+                        </li>
+                        <li>
+                            <strong>Daily dashboard and history:</strong> The
+                            Today page shows daily workout records and streaks.
+                            History groups older records by date and supports
+                            load-more pagination. Today's workouts can be edited
+                            or deleted; the server rejects changes to older
+                            records.
+                        </li>
+                        <li>
+                            <strong>Authentication and onboarding:</strong>
+                            Password login accepts a username or email, and
+                            email one-time-password login is also supported.
+                            Signup verifies an email before collecting profile
+                            details and legal consent. Google sign-in and signup
+                            use OAuth.
+                        </li>
+                        <li>
+                            <strong>Profiles and sharing:</strong> Users can
+                            edit their name, age, height, weight, social links
+                            and photo; username is read-only in the edit form.
+                            They can share profile links through WhatsApp,
+                            Messages, email or clipboard. Signed-in users can
+                            search for users and view public profiles with
+                            paginated workout history when privacy settings
+                            allow it.
+                        </li>
+                        <li>
+                            <strong>Competition:</strong> Users can find
+                            competitors, view today's records and remove
+                            competitors. Each account can add up to 50
+                            competitors; results are paginated and each
+                            competitor's displayed Today records are capped at
+                            20.
+                        </li>
+                        <li>
+                            <strong>Settings and account deletion:</strong>
+                            Settings include local camera mirror, smart-camera,
+                            front-view, Strict AI and sound preferences,
+                            server-backed daily reminders and profile privacy.
+                            Account deletion requires a non-empty exit comment
+                            and password or one-time-password verification.
+                        </li>
+                        <li>
+                            <strong>API:</strong> The API provides
+                            authentication, workout, profile, user search,
+                            competition, email preference, exercise catalog,
+                            notification job and health endpoints:
+                            <code>POST /api/auth/send-otp</code>,
+                            <code>POST /api/auth/verify-otp</code>,
+                            <code>PUT /api/auth/complete-signup</code>,
+                            <code>POST /api/auth/login</code>,
+                            <code>GET /api/auth/login-rate-limit</code>,
+                            <code>GET /api/auth/session</code>,
+                            <code>POST /api/auth/logout</code>,
+                            <code>GET /api/auth/google</code> and its callback;
+                            workout create, dashboard, today, streak, history,
+                            update and delete routes; profile, upload-signature,
+                            first-details, privacy and email-preference routes;
+                            user search and profile lookup; competition add,
+                            remove and list; exercise catalog; scheduled jobs;
+                            and <code>GET /health</code>.
+                        </li>
+                        <li>
+                            <strong>Background jobs:</strong> Vercel schedules
+                            exercise reminders and profile-photo cleanup.
+                            Reminder processing handles up to 50 users per
+                            invocation and up to 10 concurrently, logs each
+                            user/type/local-date delivery, uses leases and up to
+                            five retries, and sends through Resend with an
+                            idempotency key during the configured local 18:00
+                            hour. Cleanup retries failed Cloudinary deletions.
+                        </li>
+                        <li>
+                            <strong>External services:</strong> OTP email uses
+                            Resend or Gmail/Nodemailer, reminders use Resend,
+                            and profile photos upload directly to Cloudinary
+                            with a server-generated signature. AI loads
+                            MediaPipe Tasks Vision 1.1.1 from jsDelivr and its
+                            pose model from Google Storage. The frontend also
+                            references Google Fonts and ui-avatars.com.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="security" aria-labelledby="security-heading">
+                    <h2 id="security-heading">Security and privacy</h2>
+                    <ul>
+                        <li>
+                            <strong>Startup configuration:</strong> MongoDB, JWT
+                            and Google OAuth credentials and production URLs are
+                            validated at startup. Production JWT secrets must be
+                            at least 32 characters, production URLs must use
+                            HTTPS, and invalid trusted-proxy settings cause
+                            startup to fail.
+                        </li>
+                        <li>
+                            <strong
+                                >Password and session authentication:</strong
+                            >
+                            Passwords are hashed with bcrypt at cost 12; signup
+                            passwords must be at least six characters and no
+                            more than 72 UTF-8 bytes. Sessions use seven-day
+                            JWTs restricted to HS256 and an HttpOnly cookie.
+                            Logout increments a session version, and protected
+                            requests check that version to reject revoked
+                            sessions.
+                        </li>
+                        <li>
+                            <strong>One-time passwords:</strong> Codes are
+                            generated with a cryptographically secure random
+                            number generator, HMAC-SHA256 hashed using
+                            OTP_SECRET or JWT_SECRET, and expire after five
+                            minutes. Verification has a seven-attempt cap, a
+                            60-second resend cooldown, a separate random 32-byte
+                            challenge token and timing-safe hash comparison;
+                            codes are consumed atomically.
+                        </li>
+                        <li>
+                            <strong>Cookies:</strong> Session, signup, OAuth
+                            state and device identifier cookies use HttpOnly
+                            settings. Session cookies last seven days and
+                            pending-signup cookies 30 minutes. In production
+                            they use Secure and SameSite=None; during
+                            development they use SameSite=Lax. OAuth state
+                            cookies are Secure in production, SameSite=Lax,
+                            callback-only and valid for five minutes. Random
+                            device identifier cookies last one year.
+                        </li>
+                        <li>
+                            <strong>Google OAuth:</strong> OAuth state is
+                            random, short-lived, stored hashed and checked
+                            against a cookie with a timing-safe comparison. Only
+                            verified Google email addresses are accepted;
+                            account linking is guarded by email and Google ID
+                            checks. Starting Google sign-in is limited to 20
+                            requests per IP per hour, and redirect targets are
+                            constrained to approved origins or relative paths.
+                        </li>
+                        <li>
+                            <strong>CSRF and CORS:</strong> Unsafe requests
+                            require an Origin on the frontend allowlist.
+                            Credentialed CORS is limited to approved production
+                            and configured origins. The implementation uses
+                            Origin validation rather than a synchronizer-token
+                            CSRF mechanism.
+                        </li>
+                        <li>
+                            <strong>Security headers:</strong> Helmet and
+                            frontend hosting configuration set Content Security
+                            Policy, frame restrictions, MIME sniffing
+                            protection, referrer policy, permissions policy and
+                            production HSTS. The policy blocks objects and
+                            framing, restricts forms and scripts, and allows
+                            only the configured external origins needed by the
+                            application. HSTS is production-only with a
+                            six-month max age; subdomains and preload are not
+                            enabled.
+                        </li>
+                        <li>
+                            <strong>Input validation:</strong> Request bodies
+                            are limited to 3 MB and schemas validate workout,
+                            profile, email preference and identifier data.
+                            User-search input is escaped and capped at 100
+                            characters; social URLs must use HTTP or HTTPS.
+                            Mongo query structure is authored on the server.
+                        </li>
+                        <li>
+                            <strong
+                                >Cross-site scripting and unsafe URLs:</strong
+                            >
+                            Shared UI rendering escapes HTML text and
+                            attributes; other views use textContent or DOM node
+                            creation. Social URLs are restricted to HTTP and
+                            HTTPS, and external links use noopener and
+                            noreferrer.
+                        </li>
+                        <li>
+                            <strong>Authorization and privacy:</strong>
+                            Protected API routes require authentication. Workout
+                            reads and changes are scoped to the user, and edits
+                            or deletes are limited to today's records. Private
+                            profiles are excluded from search and public-profile
+                            access and cannot be added as competitors. Public
+                            profile responses expose selected data and paginated
+                            history; there is no general role-based permission
+                            system.
+                        </li>
+                        <li>
+                            <strong>Account deletion and media:</strong>
+                            Password deletion requires a session issued within
+                            15 minutes and a fresh password check;
+                            one-time-password deletion uses the protected OTP
+                            service. Confirmation tokens are hashed, expire
+                            after five minutes and can be used once. Database
+                            deletion runs in a transaction, with tracked
+                            Cloudinary photos queued for cleanup. The deletion
+                            form's exit comment is not sent to the server.
+                        </li>
+                        <li>
+                            <strong>Photo upload validation:</strong> Uploads
+                            are signed for a per-user public ID and fixed
+                            folder. The server checks the stored image format
+                            and size against the accepted JPG/JPEG, PNG and WebP
+                            types and 2 MB limit; client file metadata is
+                            advisory, and enforcement partly depends on the
+                            Cloudinary upload preset.
+                        </li>
+                        <li>
+                            <strong>Rate limiting:</strong> Global API burst
+                            limits and endpoint-specific limits protect workout
+                            changes, profile updates, uploads, competition,
+                            account deletion and authentication. The global
+                            limit is 120 requests per IP per minute.
+                            Mongo-backed limits include 30 workout creates and
+                            60 workout modifications per 15 minutes, plus 20
+                            competition additions, 30 removals, 15 upload
+                            signatures and 20 profile, privacy or email
+                            preference changes per 15 minutes. Signup completion
+                            is limited to 20 per IP per 15 minutes. Account
+                            deletion OTP, confirmation and deletion limits are
+                            5, 10 and 5 per 15 minutes; logout is limited to 60
+                            per 15 minutes. Login temporarily restricts a device
+                            after seven reserved attempts, or an IP after 100
+                            recorded failures in five minutes; the restriction
+                            lasts five minutes.
+                        </li>
+                        <li>
+                            <strong>OTP abuse limits:</strong> Sending and
+                            verification are limited by email, IP, client and
+                            challenge. Throttle keys are HMAC-hashed and expire
+                            after 24 hours; increasing pressure adds 250 to
+                            2,000 milliseconds of verification delay. Sending is
+                            capped at 10 per email and 100 per IP per 30
+                            minutes. Verification limits include 10 per
+                            IP/email, 60 per IP, 10 per client/email, 30 per
+                            client and 10 per challenge per 15 minutes.
+                        </li>
+                        <li>
+                            <strong>Errors and cached data:</strong> API error
+                            responses are generic, protected responses disable
+                            caching, and private browser caches are cleared when
+                            users change or sign out. The browser stores a
+                            cached user object in localStorage and workout,
+                            profile and competition data in sessionStorage.
+                        </li>
+                        <li>
+                            <strong>Camera privacy:</strong> AI processing runs
+                            in the browser with video-only camera access;
+                            inspected workout code does not send camera frames
+                            to the workout API. The camera is released when a
+                            session ends, the page is hidden or backgrounded, or
+                            the window loses focus. The runtime library and
+                            model are loaded from external hosts without visible
+                            SRI or model checksum verification.
+                        </li>
+                        <li>
+                            <strong>Known limitations:</strong> The inspected
+                            implementation does not include CAPTCHA,
+                            disposable-email blocking, password reset or
+                            role-based permissions. Login and OTP-send responses
+                            distinguish existing from non-existing email
+                            accounts. The mobile privacy page is scoped to the
+                            Android app and does not describe the web app's
+                            server-stored workout history.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="engineering" aria-labelledby="engineering-heading">
+                    <h2 id="engineering-heading">
+                        Engineering decisions and trade-offs
+                    </h2>
+                    <ul>
+                        <li>
+                            <strong>Shared exercise catalog:</strong> One
+                            exercise definition drives the API catalog,
+                            validation, model enums and generated pages. This
+                            keeps exercise rules aligned, but catalog changes
+                            require a frontend build.
+                        </li>
+                        <li>
+                            <strong>Local pose inference:</strong> MediaPipe
+                            runs in the browser at a 110 ms inference interval.
+                            This avoids uploading camera frames and supports
+                            near-real-time feedback, while requiring camera
+                            permission and network access to load the library
+                            and model.
+                        </li>
+                        <li>
+                            <strong>Workout handoff:</strong> Unfinished guest
+                            workouts are held in sessionStorage across sign-in,
+                            preserving entered or reviewed data in the current
+                            tab. Server validation remains authoritative.
+                        </li>
+                        <li>
+                            <strong>Rate limiting:</strong> The broad burst
+                            limit is in memory, while endpoint limits use
+                            MongoDB. This keeps the global check inexpensive,
+                            but its counter is per application process rather
+                            than shared across instances.
+                        </li>
+                        <li>
+                            <strong>History pagination:</strong> History uses a
+                            date, creation-time and ID keyset cursor for stable
+                            descending pagination without large offset scans.
+                            The cursor is encoded but not signed; it represents
+                            a pagination position and queries remain scoped to
+                            the requested user.
+                        </li>
+                        <li>
+                            <strong>Application timezone:</strong> One
+                            configured timezone drives workout dates and
+                            reminders, preventing UTC day-boundary
+                            inconsistencies. The default is Asia/Kolkata and
+                            there is no per-user timezone preference.
+                        </li>
+                        <li>
+                            <strong>Direct photo uploads:</strong> Signed
+                            Cloudinary uploads keep image bytes off the
+                            application server; the server verifies stored
+                            resource metadata. This depends on Cloudinary and an
+                            externally configured upload preset. Replacing or
+                            removing a profile photo does not queue the previous
+                            asset for cleanup in the profile update path.
+                        </li>
+                        <li>
+                            <strong>Account deletion:</strong> A MongoDB
+                            transaction keeps database records consistent, then
+                            deferred Cloudinary cleanup can retry if media
+                            deletion fails. This requires a transaction-capable
+                            MongoDB deployment.
+                        </li>
+                        <li>
+                            <strong>Reminder delivery:</strong> Unique daily
+                            logs, expiring leases, retries and a Resend
+                            idempotency key reduce duplicate messages when
+                            scheduled runs overlap. Each invocation handles at
+                            most 50 users, runs up to 10 concurrently, and
+                            operates during the configured local 18:00 hour.
+                        </li>
+                    </ul>
+                </section>
+            </article>
+        </main>
+
+        <script src="/js/shared/navbar.js"></script>
+        <script src="/js/shared/toast.js"></script>
+    </body>
+</html>
