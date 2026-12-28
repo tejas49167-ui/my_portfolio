@@ -1,11 +1,11 @@
 :root {
-  color-scheme: light;
-  --page: #efeff2;
-  --ink: #171816;
-  --ink-soft: #555751;
-  --muted: #858780;
-  --line: #d7d7dc;
-  --header-bg: rgba(239, 239, 242, .82);
+  color-scheme: dark;
+  --page: #000;
+  --ink: #fff;
+  --ink-soft: #b8bcb3;
+  --muted: #8e9289;
+  --line: #2d2f2a;
+  --header-bg: rgba(0, 0, 0, .82);
 }
 
 * { box-sizing: border-box; }
@@ -81,7 +81,7 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .about-copy .about-lead { margin-bottom: 20px; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 21px; line-height: 1.55; font-weight: 600; letter-spacing: -.04em; }
 
 .experience-logo-link { width: clamp(160px, 46%, 220px); }
-.experience-logo { mix-blend-mode: multiply; }
+.experience-logo { filter: brightness(1.03) invert(1); mix-blend-mode: screen; }
 .experience-content { display: flex; flex-direction: column; justify-content: center; }
 .experience-main { max-width: 650px; }
 .experience-main h3 { font-size: 27px; }
@@ -105,7 +105,7 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .education-item span { display: block; color: var(--muted); font-size: 11px; }
 .education-year { margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-.contact-section { background: #000; color: #f4f5ef; }
+.contact-section { background: var(--page); color: var(--ink); }
 .contact-inner { padding-top: 105px; padding-bottom: 42px; }
 .contact-inner h2 { font-size: clamp(55px, 7vw, 82px); line-height: 1.02; }
 .contact-copy { max-width: 440px; margin: 25px 0 28px; color: #b8bcb3; font-size: 13px; line-height: 1.9; }
