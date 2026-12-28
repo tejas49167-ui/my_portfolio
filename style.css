@@ -35,7 +35,7 @@ button { font: inherit; }
   -webkit-backdrop-filter: blur(18px);
 }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-.wordmark { font-family: "Manrope", sans-serif; font-size: 25px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; }
+.wordmark { font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0; }
 .primary-nav { display: flex; align-items: center; gap: 32px; }
 .primary-nav > a { color: var(--ink-soft); font-size: 12px; font-weight: 600; transition: color .2s ease; }
 .primary-nav > a:hover { color: var(--ink); }
@@ -43,12 +43,10 @@ button { font: inherit; }
 .menu-toggle { display: none; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .menu-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.hero { min-height: clamp(540px, 76vh, 660px); position: relative; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(28px, 4vw, 56px); padding-top: 64px; padding-bottom: 84px; }
-.hero-copy { max-width: 710px; }
-.hero h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(56px, 7.2vw, 91px); line-height: 1.04; font-weight: 600; letter-spacing: -.075em; }
-.hero-description { max-width: 520px; margin: 30px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.85; }
-.hero-side { justify-self: end; width: min(100%, 330px); min-height: 385px; position: relative; overflow: hidden; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
+.hero { min-height: clamp(540px, 76vh, 660px); position: relative; display: flex; align-items: center; padding-top: 64px; padding-bottom: 84px; }
+.hero-copy { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 4vw, 56px); }
+.hero h1 { grid-column: 1; grid-row: 1; margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(56px, 7.2vw, 91px); line-height: 1.04; font-weight: 600; letter-spacing: -.075em; }
+.hero-description { grid-column: 2; grid-row: 1; max-width: 460px; margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.85; }
 
 .section { padding-top: 84px; padding-bottom: 84px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 45px; }
@@ -64,6 +62,7 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .mustmake-logo-arrow, .experience-logo-arrow { position: absolute; top: 5px; right: 7px; font-size: 19px; line-height: 1; }
 .mustmake-logo-arrow { color: #fff; text-shadow: 0 1px 7px #000; }
 .experience-logo-arrow { color: var(--ink); }
+.experience-logo-link .experience-logo-arrow { color: #000; }
 .project-meta { display: flex; flex-direction: column; justify-content: center; }
 .project-title-row { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
 .experience-kicker { margin: 0 0 11px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
@@ -74,14 +73,13 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .project-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 25px; }
 .project-links a { transition: color .2s ease; }
 
-.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); }
-.about-grid .section-heading { margin: 0; align-items: start; }
-.about-copy { max-width: 490px; padding-top: 4px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; }
+.about-grid .section-heading { margin: 0; align-items: center; justify-content: center; text-align: center; }
+.about-copy { max-width: 490px; padding-top: 4px; margin-inline: auto; text-align: center; }
 .about-copy p { margin: 0 0 18px; color: var(--ink-soft); font-size: 13px; line-height: 1.95; }
 .about-copy .about-lead { margin-bottom: 20px; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 21px; line-height: 1.55; font-weight: 600; letter-spacing: -.04em; }
 
 .experience-logo-link { width: clamp(160px, 46%, 220px); }
-.experience-logo { filter: brightness(1.03) invert(1); mix-blend-mode: screen; }
 .experience-content { display: flex; flex-direction: column; justify-content: center; }
 .experience-main { max-width: 650px; }
 .experience-main h3 { font-size: 27px; }
@@ -94,8 +92,8 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .education-section { padding-top: 84px; padding-bottom: 96px; }
 .education-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(32px, 5vw, 64px); }
 .education-line h2 { max-width: 450px; font-size: clamp(32px, 4vw, 46px); }
-.education-list { display: grid; gap: 0; padding-left: 28px; border-left: 1px solid var(--line); }
-.education-item { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.education-list { display: grid; gap: 0; }
+.education-item { display: flex; align-items: center; gap: 20px; padding: 22px 0; }
 .education-item:first-child { padding-top: 0; }
 .education-item:last-child { padding-bottom: 0; border-bottom: 0; }
 .education-logo { display: block; flex: 0 0 76px; width: 76px; height: 76px; object-fit: contain; }
@@ -119,9 +117,9 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 @media (max-width: 850px) {
   .page-width { width: min(100% - 44px, 680px); }
   .primary-nav { gap: 19px; }
-  .hero { min-height: 540px; grid-template-columns: 1fr .65fr; gap: 25px; padding-top: 56px; padding-bottom: 72px; }
+  .hero { min-height: 540px; padding-top: 56px; padding-bottom: 72px; }
+  .hero-copy { gap: 25px; }
   .hero h1 { font-size: clamp(44px, 7.2vw, 68px); }
-  .hero-side { min-height: 300px; }
   .project-card, .experience-row { grid-template-columns: 1fr; gap: 28px; }
   .project-visual, .experience-visual { justify-items: start; }
   .mustmake-logo-link, .experience-logo-link { margin: 0; }
@@ -142,10 +140,9 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
   .primary-nav > a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .primary-nav > a:last-child { border-bottom: 0; }
   .hero { min-height: auto; display: block; padding-top: 48px; padding-bottom: 56px; }
-  .hero-copy { padding: 0; }
+  .hero-copy { display: block; padding: 0; }
   .hero h1 { font-size: clamp(40px, 12vw, 64px); }
   .hero-description { max-width: 470px; margin-top: 22px; font-size: 14px; }
-  .hero-side { width: min(62%, 220px); min-height: 250px; margin: 32px auto 0; }
   .section { padding-top: 56px; padding-bottom: 56px; }
   .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
   h2 { font-size: 39px; }
@@ -164,7 +161,6 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
   .skills-grid { grid-template-columns: 1fr; gap: 30px; }
   .education-section { padding-top: 56px; padding-bottom: 72px; }
   .education-line { grid-template-columns: 1fr; gap: 27px; }
-  .education-list { padding-left: 18px; }
   .education-item { gap: 16px; }
   .education-logo { flex-basis: 64px; width: 64px; height: 64px; }
   .contact-inner { padding-top: 78px; padding-bottom: 28px; }
@@ -207,11 +203,11 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 .love-back:hover { color: var(--ink); }
 .love-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .love-content h1 { margin: 0 0 24px; font-family: "Manrope", sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.045em; }
-.love-content h3 { margin: 0 0 12px; font-size: 15px; line-height: 1.65; font-weight: 500; color: var(--ink); }
-.love-content h3:last-child { margin-bottom: 0; }
+.love-content p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; font-weight: 500; color: var(--ink); }
+.love-content p:last-child { margin-bottom: 0; }
 
 @media (max-width: 620px) {
   .love-page { padding: 36px 20px; }
   .love-content h1 { margin-bottom: 20px; }
-  .love-content h3 { font-size: 14px; margin-bottom: 10px; }
+  .love-content p { font-size: 14px; margin-bottom: 10px; }
 }
