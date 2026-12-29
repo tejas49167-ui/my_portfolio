@@ -1,0 +1,13 @@
+# Tejas S Gowda
+
+> Personal portfolio of Tejas S Gowda — Cyber Security engineering student at VTU, software engineer, product builder, creator of MUSTMAKE, and founder of Eshwara Advertising.
+
+## Pages
+
+- [Home](https://tejasgowda.vercel.app/): Portfolio overview, projects in focus (MUSTMAKE), Eshwara Advertising, skills, education, and contact links.
+- [MUSTMAKE: Features, Security, and Engineering](https://tejasgowda.vercel.app/mustmake-blog.html): Deep dive into MUSTMAKE's architecture, workout tracking features, security controls, and engineering trade-offs.
+- [About Me — My Perspective on Life](https://tejasgowda.vercel.app/love.html): Personal reflections, values, and inspirations of Tejas S Gowda.
+
+## Sitemap
+
+- [XML Sitemap](https://tejasgowda.vercel.app/sitemap.xml)
