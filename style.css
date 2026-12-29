@@ -75,7 +75,7 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
 
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; }
 .about-grid .section-heading { margin: 0; align-items: center; justify-content: center; text-align: center; }
-.about-copy { max-width: 490px; padding-top: 4px; margin-inline: auto; text-align: center; }
+.about-copy { max-width: 490px; padding-top: 4px; margin-inline: auto; text-align: left; }
 .about-copy p { margin: 0 0 18px; color: var(--ink-soft); font-size: 13px; line-height: 1.95; }
 .about-copy .about-lead { margin-bottom: 20px; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 21px; line-height: 1.55; font-weight: 600; letter-spacing: -.04em; }
 
@@ -150,6 +150,7 @@ h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4.7vw
   .project-mustmake .mustmake-visual, .experience-visual { justify-items: center; }
   .project-mustmake .mustmake-logo-link, .experience-logo-link { margin: 0 auto; }
   .project-mustmake .project-meta, .experience-content { align-items: center; text-align: center; }
+  .project-mustmake .project-description, .experience-main > p:not(.experience-kicker) { text-align: left; }
   .project-mustmake .project-title-row, .project-mustmake .tag-list, .project-mustmake .project-links { justify-content: center; }
   .project-meta h3 { font-size: 26px; }
   .project-title-row { flex-wrap: wrap; }
